@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Khidmat penyediaan Management Account, Profit & Loss, General Ledger dan semakan akaun untuk membantu syarikat menyelesaikan isu ketidakpatuhan TCC." />
+  <title>Khidmat Penyediaan Akaun Untuk TCC</title>
+
+  <style>
+    :root {
+      --navy: #071d3b;
+      --blue: #0b62b5;
+      --blue-dark: #0a3d78;
+      --yellow: #ffca28;
+      --red: #d92d20;
+      --green: #067647;
+      --text: #172033;
+      --muted: #667085;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --line: #dfe6ef;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 14px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 980px;
+      margin: auto;
+      overflow: hidden;
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(20, 35, 60, .14);
+    }
+
+    .hero {
+      padding: 58px 48px;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(5,25,65,.99), rgba(11,98,181,.95));
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background: var(--yellow);
+      color: #15223a;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-bottom: 12px;
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.03;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0 auto 14px;
+      max-width: 820px;
+      font-size: clamp(23px, 3.8vw, 34px);
+      line-height: 1.2;
+      color: #ffdd65;
+    }
+
+    .hero h3 {
+      max-width: 820px;
+      margin: auto;
+      font-size: clamp(19px, 3vw, 27px);
+      line-height: 1.38;
+    }
+
+    .hero h3 span { color: var(--yellow); }
+
+    .section { padding: 44px 48px; }
+
+    .intro { text-align: center; }
+
+    .intro h4, .section-title {
+      margin-bottom: 14px;
+      color: var(--blue-dark);
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .intro p {
+      max-width: 820px;
+      margin: auto;
+      color: #4c566a;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .notice {
+      max-width: 850px;
+      margin: 28px auto 0;
+      padding: 22px 24px;
+      border-left: 7px solid var(--green);
+      border-radius: 14px;
+      background: #ecfdf3;
+      text-align: left;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .notice p {
+      color: #344054;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .offer-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .offer-card {
+      padding: 25px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .offer-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue-dark);
+      font-size: 23px;
+    }
+
+    .offer-card span { color: #677287; font-size: 14px; }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .service-item {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .service-item h5 {
+      margin-bottom: 7px;
+      color: var(--blue-dark);
+      font-size: 18px;
+    }
+
+    .service-item p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .flow { background: #f5f8fc; }
+
+    .steps { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 21px;
+      border-left: 6px solid var(--blue);
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(15,45,80,.07);
+    }
+
+    .step-number {
+      display: flex;
+      min-width: 48px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .step h5 { margin-bottom: 6px; font-size: 19px; }
+    .step p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .condition-list {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 25px 30px;
+      border: 1px solid #f0d77d;
+      border-radius: 16px;
+      background: #fff8df;
+    }
+
+    .condition-list ul { padding-left: 21px; }
+    .condition-list li {
+      margin-bottom: 12px;
+      color: #4d462f;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .examples { background: #f5f8fc; }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .example-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .example-card h5 {
+      margin-bottom: 14px;
+      color: var(--blue-dark);
+      font-size: 19px;
+      text-align: center;
+    }
+
+    .example-card img {
+      display: block;
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      border: 1px solid #d0d5dd;
+      background: #fff;
+    }
+
+    .example-card p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .download-box {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #eaf3ff;
+      text-align: center;
+    }
+
+    .download-box h5 {
+      margin-bottom: 8px;
+      color: var(--blue-dark);
+      font-size: 21px;
+    }
+
+    .download-box p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 25px;
+      border-radius: 50px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .cta {
+      padding: 46px 48px;
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta h4 { margin-bottom: 12px; font-size: 31px; }
+    .cta p { margin-bottom: 24px; color: #cbd8e8; font-size: 17px; }
+
+    .cta .button {
+      background: var(--yellow);
+      color: #14223a;
+      font-size: 18px;
+    }
+
+    .phone {
+      display: block;
+      margin-top: 15px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .footer-note {
+      max-width: 800px;
+      margin: 22px auto 0;
+      color: #9fb0c5;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .hero, .section, .cta { padding: 35px 21px; }
+      .offer-box, .service-list, .example-grid { grid-template-columns: 1fr; }
+      .intro h4, .section-title { font-size: 26px; }
+      .step { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="badge">Masalah TCC Syarikat?</div>
+      <h1>Dapat Projek Kerajaan?</h1>
+      <h2>Pening kerana tiada Tax Clearance Certificate (TCC)?</h2>
+      <h3>Dah siap projek kerajaan tetapi <span>bayaran masih belum diproses kerana tiada TCC?</span></h3>
+    </header>
+
+    <section class="section intro">
+      <h4>Kami Bantu Anda Selesaikan Isu Akaun dan Pematuhan TCC</h4>
+      <p>
+        Kami menyediakan rekod akaun yang diperlukan, membuat semakan bersama ejen cukai dan akauntan,
+        serta membantu pelanggan mengambil tindakan susulan terhadap status TCC mereka.
+      </p>
+
+      <div class="notice">
+        <strong>Makluman penting: Pengeluaran TCC oleh LHDN adalah percuma.</strong>
+        <p>
+          Bayaran RM1,500 yang dikenakan bukan bayaran kepada LHDN dan bukan yuran pengeluaran TCC.
+          Bayaran tersebut adalah untuk khidmat penyediaan Management Account / Profit &amp; Loss bagi
+          tahun 2024 dan 2025, penyediaan General Ledger bagi tahun kewangan 2024 dan 2025,
+          serta khidmat ejen cukai dan akauntan untuk proses semakan akaun dan tindakan susulan berkaitan.
+        </p>
+      </div>
+
+      <div class="offer-box">
+        <div class="offer-card">
+          <strong>RM1,500</strong>
+          <span>Yuran khidmat profesional</span>
+        </div>
+        <div class="offer-card">
+          <strong>2024 &amp; 2025</strong>
+          <span>Management Account dan GL</span>
+        </div>
+        <div class="offer-card">
+          <strong>Seawal 2 Minggu</strong>
+          <span>Selepas dokumen lengkap diterima</span>
+        </div>
+      </div>
+
+      <div class="service-list">
+        <div class="service-item">
+          <h5>Management Account / P&amp;L</h5>
+          <p>Penyediaan akaun pengurusan dan Profit &amp; Loss bagi tahun 2024 dan 2025.</p>
+        </div>
+        <div class="service-item">
+          <h5>General Ledger</h5>
+          <p>Penyediaan dan pengkategorian transaksi General Ledger bagi tahun kewangan 2024 dan 2025.</p>
+        </div>
+        <div class="service-item">
+          <h5>Semakan Ejen Cukai</h5>
+          <p>Semakan kedudukan akaun, rekod cukai dan isu yang perlu diselesaikan sebelum status TCC boleh dikemas kini.</p>
+        </div>
+        <div class="service-item">
+          <h5>Semakan Akauntan</h5>
+          <p>Semakan konsistensi rekod dan dokumen kewangan sebelum tindakan susulan dibuat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow">
+      <h4 class="section-title">Flow Proses Khidmat Kami</h4>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>
+            <h5>Semak Status TCC di MyTax</h5>
+            <p>Pelanggan menyemak dan mencetak status TCC melalui menu Status MyTax untuk mengenal pasti punca status Tidak Patuh.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>
+            <h5>Hantar Dokumen Syarikat</h5>
+            <p>Hantar penyata bank 2024 dan 2025, dokumen SSM serta rekod tambahan yang berkaitan.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>
+            <h5>Penyediaan Management Account dan General Ledger</h5>
+            <p>Kami menyediakan P&amp;L, Management Account dan General Ledger berdasarkan transaksi yang diterima.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>
+            <h5>Semakan Akauntan dan Ejen Cukai</h5>
+            <p>Rekod akaun disemak untuk mengenal pasti dokumen, pemfailan atau tindakan cukai yang masih belum lengkap.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">5</div>
+          <div>
+            <h5>Tindakan Susulan Dengan LHDN</h5>
+            <p>Pelanggan dibantu mengambil tindakan susulan terhadap isu ketidakpatuhan berdasarkan keperluan dan arahan LHDN.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">6</div>
+          <div>
+            <h5>Semak Semula dan Cetak TCC</h5>
+            <p>Selepas isu diselesaikan dan status dikemas kini oleh LHDN, pelanggan boleh menyemak serta mencetak semula TCC melalui MyTax.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h4 class="section-title">Syarat dan Skop Pakej</h4>
+      <div class="condition-list">
+        <ul>
+          <li>Pakej RM1,500 meliputi tahun 2024 dan 2025.</li>
+          <li>Tahun tambahan dikenakan caj RM300 bagi setiap tahun.</li>
+          <li>Penyediaan akaun dibuat berdasarkan penyata bank sahaja.</li>
+          <li>Jualan, belian, invois atau transaksi di luar penyata bank perlu disediakan oleh pelanggan dalam format Excel.</li>
+          <li>Tempoh seawal dua minggu dikira selepas semua dokumen lengkap diterima.</li>
+          <li>Sebarang tunggakan cukai, penalti atau bayaran kepada LHDN tidak termasuk dalam yuran RM1,500.</li>
+          <li>Status dan pengeluaran TCC tertakluk kepada rekod, semakan dan keputusan LHDN.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section examples">
+      <h4 class="section-title">Contoh Dokumen TCC</h4>
+      <div class="example-grid">
+        <div class="example-card">
+          <h5>Contoh TCC — Tidak Patuh</h5>
+          <img src="contoh-tcc-tidak-patuh.jpg" alt="Contoh TCC berstatus Tidak Patuh">
+          <p>Antara punca lazim: BNCP belum dikemukakan atau mempunyai tunggakan cukai yang belum diselesaikan.</p>
+        </div>
+
+        <div class="example-card">
+          <h5>Contoh TCC — Patuh</h5>
+          <img src="contoh-tcc-patuh-disorok.jpg" alt="Contoh TCC berstatus Patuh dengan maklumat peribadi disorok">
+          <p>Maklumat peribadi dan kod QR telah disorok untuk tujuan perlindungan data.</p>
+        </div>
+      </div>
+
+      <div class="download-box">
+        <h5>Garis Panduan Rasmi Pelaksanaan TCC</h5>
+        <p>Muat turun Garis Panduan Operasi Bil. 1 Tahun 2025 berkaitan pelaksanaan TCC ke atas perolehan Kerajaan.</p>
+        <a class="button" href="garis-panduan-tcc-lhdn-2025.pdf" download>Muat Turun Garis Panduan TCC</a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h4>Jangan Biarkan Isu Akaun Mengganggu Peluang Projek Kerajaan Anda</h4>
+      <p>Hubungi kami untuk semakan awal dokumen dan penerangan proses.</p>
+      <a class="button" href="https://wa.me/60182889932?text=Saya%20ingin%20mendapatkan%20khidmat%20penyediaan%20akaun%20untuk%20isu%20TCC" target="_blank" rel="noopener noreferrer">
+        WhatsApp Sekarang
+      </a>
+      <a class="phone" href="tel:+60182889932">018-288 9932</a>
+
+      <div class="footer-note">
+        Pengeluaran TCC oleh LHDN adalah percuma. Yuran yang dikenakan adalah untuk perkhidmatan
+        penyediaan akaun, General Ledger, semakan akauntan dan ejen cukai. Kami tidak menjamin status
+        “Patuh” atau tempoh pengeluaran TCC kerana keputusan akhir tertakluk kepada rekod dan tindakan LHDN.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
